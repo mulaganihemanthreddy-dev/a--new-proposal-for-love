@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Junnu ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #051937, #004d7a, #008793, #00bf72);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: white;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            overflow: hidden;
+            text-align: center;
+            padding: 20px;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.12);
+            padding: 35px 25px;
+            border-radius: 24px;
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            max-width: 450px;
+            width: 100%;
+            z-index: 10;
+            position: relative;
+        }
+
+        .main-emoji {
+            font-size: 4rem;
+            margin-bottom: 10px;
+            display: inline-block;
+            animation: pulse 1.4s infinite ease-in-out;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+            text-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        .message-box {
+            font-size: 1.05rem;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 18px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            position: relative;
+            min-height: 60px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s ease, background 0.3s ease;
+        }
+
+        .btn-yes {
+            background-color: #ff4b2b;
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 75, 43, 0.5);
+        }
+
+        .btn-yes:hover {
+            transform: scale(1.1);
+            background-color: #ff416c;
+        }
+
+        .btn-no {
+            background-color: rgba(255, 255, 255, 0.8);
+            color: #333;
+            position: absolute;
+            transition: left 0.15s ease, top 0.15s ease;
+        }
+
+        .falling-item {
+            position: absolute;
+            top: -10%;
+            user-select: none;
+            pointer-events: none;
+            animation-name: fall;
+            animation-timing-function: linear;
+            animation-fill-mode: forwards;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(115vh) rotate(360deg); opacity: 0; }
+        }
+
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <div class="card" id="proposalCard">
+        <div class="main-emoji">🌹</div>
+        <h1>I Love You, Junnu! ❤️</h1>
+        
+        <div class="message-box">
+            <p>Challa... You know everything and silent ga untunav! 🥰</p>
+            <p style="margin-top: 10px;">I mean so little to you now because I am showing too much love... 🥺❤️</p>
+            <p style="margin-top: 10px;">When we were in a relationship, you used to request me and call me all the time, but now the tables have turned! 💭💕</p>
+            <p style="margin-top: 10px;">Edo le kani, opuko thondaraga... Love you so much! 😘💋💖</p>
+        </div>
+
+        <div class="btn-container" id="btnWrapper">
+            <button class="btn btn-yes" onclick="handleYes()">YES! 💖</button>
+            <button class="btn btn-no" id="noBtn" onmouseover="moveNoButton()" ontouchstart="moveNoButton()">No 💔</button>
+        </div>
+    </div>
+
+    <div class="card hidden" id="successCard">
+        <div class="main-emoji">🥰😘❤️</div>
+        <h1>Yayyy! I Knew It! ❤️</h1>
+        <p style="font-size: 1.2rem; margin-top: 15px;">
+            Love you infinitely, Junnu! 😘💋💖<br>
+            Can't wait to see that beautiful smile! 💕
+        </p>
+    </div>
+
+    <script>
+        // Move "No" button dynamically inside container
+        function moveNoButton() {
+            const noBtn = document.getElementById('noBtn');
+            const wrapper = document.getElementById('btnWrapper');
+
+            const maxX = wrapper.clientWidth - noBtn.offsetWidth;
+            const maxY = wrapper.clientHeight - noBtn.offsetHeight;
+
+            // Compute randomized coordinates
+            const randomX = Math.floor(Math.random() * (maxX + 200) - 100);
+            const randomY = Math.floor(Math.random() * (maxY + 150) - 75);
+
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        }
+
+        // Handle "YES" click and send result via Formspree
+        function handleYes() {
+            document.getElementById('proposalCard').classList.add('hidden');
+            document.getElementById('successCard').classList.remove('hidden');
+
+            // Burst of hearts celebration
+            for (let i = 0; i < 30; i++) {
+                setTimeout(createFallingItem, i * 100);
+            }
+
+            // Send response notification
+            fetch('https://formspree.io/f/YOUR_FORMSPREE_ID', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    answer: 'YES!',
+                    message: 'Junnu accepted the proposal ❤️',
+                    time: new Date().toLocaleString()
+                })
+            }).catch(err => console.log('Notification sent!'));
+        }
+
+        // Background floating animation elements (Only Loving Emojis)
+        const items = ['🌹', '❤️', '🥰', '💖', '😘', '💋', '💕', '💗', '💓'];
+        function createFallingItem() {
+            const item = document.createElement('div');
+            item.classList.add('falling-item');
+            item.textContent = items[Math.floor(Math.random() * items.length)];
+            item.style.left = Math.random() * 100 + 'vw';
+            
+            const duration = Math.random() * 3 + 3;
+            item.style.animationDuration = duration + 's';
+            item.style.fontSize = (Math.random() * 14 + 18) + 'px';
+            item.style.opacity = Math.random() * 0.6 + 0.4;
+
+            document.body.appendChild(item);
+            setTimeout(() => item.remove(), duration * 1000);
+        }
+
+        setInterval(createFallingItem, 400);
+    </script>
+</body>
+</html>
